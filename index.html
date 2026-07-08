@@ -1,1 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxia — Inteligencia para transformar la industria</title>
+<meta name="description" content="Fluxia conecta producción, calidad, inventario y procesos en una sola plataforma de inteligencia industrial. Toma mejores decisiones con datos en tiempo real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="container nav__row">
+    <a href="#top" class="brand">
+      <span class="brand__mark">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 4H26L22 12H12L10 20H20L16 28L4 28L10 16H6L6 4Z" fill="url(#g1)"/>
+          <defs>
+            <linearGradient id="g1" x1="4" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2CE8B9"/>
+              <stop offset="1" stop-color="#3E8EF7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand__name">FLUXIA</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#top">Inicio</a>
+      <a href="#modulos">Productos</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="#demo" class="btn btn--gradient btn--sm">Solicitar demo</a>
+      <button class="nav__burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow"><i class="dot"></i>Plataforma de IA para la industria</span>
+      <h1 class="h1">
+        Inteligencia para<br>
+        transformar la<br>
+        <span class="grad-text">producción.</span>
+      </h1>
+      <p class="lede">
+        Fluxia conecta producción, calidad, inventario y procesos en una sola plataforma.
+        Convierte datos de planta en decisiones, en tiempo real y sin hojas de cálculo.
+      </p>
+      <div class="hero__cta">
+        <a href="#demo" class="btn btn--gradient btn--lg">
+          Solicitar demostración
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn--ghost btn--lg" id="playVideo">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 1.8V12.2L12 7L3 1.8Z" fill="currentColor"/></svg>
+          Ver video
+        </button>
+      </div>
+      <div class="hero__proof">
+        <div class="avatars">
+          <span class="avatar avatar--1"></span>
+          <span class="avatar avatar--2"></span>
+          <span class="avatar avatar--3"></span>
+          <span class="avatar avatar--4">+80</span>
+        </div>
+        <p>Empresas de manufactura ya confían en Fluxia</p>
+      </div>
+    </div>
+
+    <div class="hero__panel">
+      <div class="dash" id="dash">
+        <div class="dash__top">
+          <div class="dash__brand">
+            <svg viewBox="0 0 32 32" width="18" height="18" fill="none"><path d="M6 4H26L22 12H12L10 20H20L16 28L4 28L10 16H6L6 4Z" fill="url(#g2)"/><defs><linearGradient id="g2" x1="4" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#2CE8B9"/><stop offset="1" stop-color="#3E8EF7"/></linearGradient></defs></svg>
+            <span>Dashboard</span>
+          </div>
+          <div class="dash__meta">
+            <span class="chip" id="dashDate">Hoy</span>
+            <span class="chip">Turno: Mañana</span>
+            <span class="dash__user"></span>
+          </div>
+        </div>
+
+        <div class="dash__body">
+          <aside class="dash__rail" aria-hidden="true">
+            <span class="rail__icon rail__icon--active"></span>
+            <span class="rail__icon"></span>
+            <span class="rail__icon"></span>
+            <span class="rail__icon"></span>
+            <span class="rail__icon"></span>
+          </aside>
+
+          <div class="dash__main">
+            <div class="kpis">
+              <div class="kpi">
+                <span class="kpi__label">Producción hoy</span>
+                <span class="kpi__value" id="kpiProd">0</span>
+                <span class="kpi__sub kpi__sub--up">↑ 12.5% <em>pares</em></span>
+              </div>
+              <div class="kpi">
+                <span class="kpi__label">Cumplimiento</span>
+                <span class="kpi__value" id="kpiComp">0%</span>
+                <span class="kpi__sub"><em>Meta 95%</em></span>
+              </div>
+              <div class="kpi">
+                <span class="kpi__label">Órdenes activas</span>
+                <span class="kpi__value" id="kpiOrders">0</span>
+                <span class="kpi__sub"><em>Ver detalle →</em></span>
+              </div>
+              <div class="kpi">
+                <span class="kpi__label">Eficiencia OEE</span>
+                <span class="kpi__value" id="kpiEff">0%</span>
+                <span class="kpi__sub kpi__sub--up">↑ 8.1%</span>
+              </div>
+            </div>
+
+            <div class="panels">
+              <div class="panel panel--chart">
+                <div class="panel__head">
+                  <span>Producción diaria</span>
+                  <span class="panel__peak" id="chartPeak"></span>
+                </div>
+                <svg class="chart" viewBox="0 0 320 120" preserveAspectRatio="none" id="lineChart">
+                  <defs>
+                    <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2CE8B9" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="#2CE8B9" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon id="chartArea" fill="url(#areaFill)" points=""></polygon>
+                  <polyline id="chartLine" fill="none" stroke="#2CE8B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                </svg>
+                <div class="chart__axis">
+                  <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+              </div>
+
+              <div class="panel panel--donut">
+                <div class="panel__head"><span>Producción por área</span></div>
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 120 120" class="donut" id="donutChart">
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#1b2c47" stroke-width="14"/>
+                  </svg>
+                  <div class="donut__legend">
+                    <span><i style="background:#3E8EF7"></i>Corte <b>28%</b></span>
+                    <span><i style="background:#2CE8B9"></i>Aparado <b>24%</b></span>
+                    <span><i style="background:#F0A942"></i>Armado <b>30%</b></span>
+                    <span><i style="background:#7C6CF0"></i>Alistado <b>18%</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel--alert">
+              <div class="panel__head"><span>Alertas recientes</span></div>
+              <div class="alert-row">
+                <span class="alert-dot"></span>
+                <div>
+                  <p class="alert-title">Retraso detectado en OP-2026-021</p>
+                  <p class="alert-sub">El área de Armado presenta un retraso de 2 días frente al plan.</p>
+                </div>
+                <span class="alert-time">hace 1 h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__glow" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos">
+  <div class="container">
+    <p class="logos__label">Empresas que confían en su producción con Fluxia</p>
+    <div class="logos__row">
+      <span class="logo-item"></span>
+      <span class="logo-item"></span>
+      <span class="logo-item"></span>
+      <span class="logo-item logo-item--serif"></span>
+      <span class="logo-item logo-item--italic"></span>
+      <span class="logo-item"></span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="problems" id="soluciones">
+  <div class="container">
+    <span class="section-eyebrow">El problema</span>
+    <h2 class="h2">Tu planta genera datos todo el día.<br>Casi nunca los usa a tiempo.</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="problem-icon problem-icon--rose">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 3H17V17H3V3Z" stroke="currentColor" stroke-width="1.5"/><path d="M3 7H17M7 3V17" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <h3>Información dispersa</h3>
+        <p>Los datos viven en Excel, cuadernos de planta y grupos de WhatsApp, nunca en un solo lugar.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon problem-icon--blue">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V10L13 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Reportes que toman horas</h3>
+        <p>Consolidar cifras a mano le roba tiempo a tu equipo, todos los días, para un dato que ya llegó tarde.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon problem-icon--amber">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L18 17H2L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14" r="0.9" fill="currentColor"/></svg>
+        </span>
+        <h3>Retrasos que nadie detecta</h3>
+        <p>Un cuello de botella se identifica cuando el pedido ya está tarde, no cuando aún se puede corregir.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon problem-icon--violet">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 15L8 9L12 12L17 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 5H17V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Decisiones a ciegas</h3>
+        <p>Sin indicadores actualizados, cada decisión de planta se toma con la intuición, no con datos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules" id="modulos">
+  <div class="container">
+    <span class="section-eyebrow">Plataforma modular</span>
+    <h2 class="h2">Un módulo por cada parte de tu operación.</h2>
+    <p class="section-sub">Empieza con lo que tu planta necesita hoy. Escala a tu ritmo, sin volver a migrar nada.</p>
+
+    <div class="module-grid">
+      <article class="module-card">
+        <span class="module-icon" style="--c1:#2CE8B9;--c2:#1AA47F">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 18V3M3 18H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 15L10 9L13 12L18 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Fluxia Production</h3>
+        <p>Control integral de la producción en tiempo real, por línea, turno y operario.</p>
+        <a href="#" class="module-link">Conocer más →</a>
+      </article>
+      <article class="module-card">
+        <span class="module-icon" style="--c1:#3E8EF7;--c2:#2563C2">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L18 5V10C18 14.5 15 17.8 11 20C7 17.8 4 14.5 4 10V5L11 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Fluxia Quality</h3>
+        <p>Inspecciones, no conformidades y trazabilidad de calidad en un solo flujo.</p>
+        <a href="#" class="module-link">Conocer más →</a>
+      </article>
+      <article class="module-card">
+        <span class="module-icon" style="--c1:#F0A942;--c2:#C97C1F">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L19 6.5V15.5L11 20L3 15.5V6.5L11 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 6.5L11 11L19 6.5M11 11V20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Fluxia Inventory</h3>
+        <p>Inventario inteligente de materia prima y producto con trazabilidad completa.</p>
+        <a href="#" class="module-link">Conocer más →</a>
+      </article>
+      <article class="module-card">
+        <span class="module-icon" style="--c1:#7C6CF0;--c2:#5847C2">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 17L8 10L12 13L19 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Fluxia Analytics</h3>
+        <p>Dashboards y análisis avanzado de indicadores para toda la operación.</p>
+        <a href="#" class="module-link">Conocer más →</a>
+      </article>
+      <article class="module-card">
+        <span class="module-icon" style="--c1:#38CFE0;--c2:#1E9CAA">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 11C2 11 5.5 5 11 5C16.5 5 20 11 20 11C20 11 16.5 17 11 17C5.5 17 2 11 2 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="11" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Fluxia Vision</h3>
+        <p>Visión artificial para control de calidad automático en tiempo real.</p>
+        <a href="#" class="module-link">Conocer más →</a>
+      </article>
+      <article class="module-card">
+        <span class="module-icon" style="--c1:#2CE8B9;--c2:#3E8EF7">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="4" y="7" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M11 7V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="12" r="1.2" fill="currentColor"/><circle cx="13.5" cy="12" r="1.2" fill="currentColor"/></svg>
+        </span>
+        <h3>Fluxia AI</h3>
+        <p>Asistentes inteligentes entrenados con los datos de tu propia planta.</p>
+        <a href="#" class="module-link">Conocer más →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container stats__row">
+    <div class="stat">
+      <span class="stat__num" data-count="40" data-suffix="%">0%</span>
+      <span class="stat__label">Más productividad</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num" data-count="70" data-prefix="-" data-suffix="%">0%</span>
+      <span class="stat__label">Menos tiempo en reportes</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num" data-count="100" data-suffix="%">0%</span>
+      <span class="stat__label">Información centralizada</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num stat__num--static">24/7</span>
+      <span class="stat__label">Acceso desde cualquier lugar</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="demo">
+  <div class="container cta__row">
+    <div>
+      <h2 class="h2 cta__title">¿Listo para transformar tu planta?</h2>
+      <p class="cta__sub">Agenda una demostración gratuita y descubre cómo Fluxia te ayuda a producir más, mejor y más rentable.</p>
+    </div>
+    <div class="cta__actions">
+      <a href="https://wa.me/51987654321" target="_blank" rel="noopener" class="btn btn--white btn--lg">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.3C4.3 1.3 1.3 4.3 1.3 8c0 1.3.4 2.6 1 3.7L1.3 14.7l3.1-1c1.1.6 2.3.9 3.6.9 3.7 0 6.7-3 6.7-6.7S11.7 1.3 8 1.3Z" opacity=".18"/><path d="M8 1.3C4.3 1.3 1.3 4.3 1.3 8c0 1.3.4 2.6 1 3.7L1.3 14.7l3.1-1c1.1.6 2.3.9 3.6.9 3.7 0 6.7-3 6.7-6.7S11.7 1.3 8 1.3Zm0 12.2c-1.1 0-2.2-.3-3.1-.8l-.2-.1-2.2.7.7-2.1-.1-.2c-.6-1-.9-2.1-.9-3.3 0-3.1 2.5-5.7 5.7-5.7 3.1 0 5.7 2.5 5.7 5.7 0 3.1-2.6 5.8-5.6 5.8Z"/></svg>
+        Agendar por WhatsApp
+      </a>
+      <a href="#contacto" class="btn btn--outline-light btn--lg">Solicitar demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contacto">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="brand">
+        <span class="brand__mark">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><path d="M6 4H26L22 12H12L10 20H20L16 28L4 28L10 16H6L6 4Z" fill="url(#g3)"/><defs><linearGradient id="g3" x1="4" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#2CE8B9"/><stop offset="1" stop-color="#3E8EF7"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand__name">FLUXIA</span>
+      </a>
+      <p>Inteligencia para transformar la industria.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Productos</h4>
+      <a href="#">Fluxia Production</a>
+      <a href="#">Fluxia Quality</a>
+      <a href="#">Fluxia Inventory</a>
+      <a href="#">Fluxia Analytics</a>
+      <a href="#">Fluxia Vision</a>
+      <a href="#">Fluxia AI</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Soluciones</h4>
+      <a href="#">Por industria</a>
+      <a href="#">Casos de éxito</a>
+      <a href="#">Integraciones</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Recursos</h4>
+      <a href="#">Blog</a>
+      <a href="#">Documentación</a>
+      <a href="#">Guías</a>
+      <a href="#">Webinars</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contacto</h4>
+      <a href="mailto:hola@fluxia.ai">hola@fluxia.ai</a>
+      <a href="tel:+51987654321">+51 987 654 321</a>
+      <div class="footer__social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© <span id="year"></span> Fluxia. Todos los derechos reservados.</span>
+    <span>Hecho con ♥ en Perú</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/51955910443" target="_blank" rel="noopener" class="wa-float" aria-label="Escríbenos por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 16 16" fill="white"><path d="M8 1.3C4.3 1.3 1.3 4.3 1.3 8c0 1.3.4 2.6 1 3.7L1.3 14.7l3.1-1c1.1.6 2.3.9 3.6.9 3.7 0 6.7-3 6.7-6.7S11.7 1.3 8 1.3Z"/></svg>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
